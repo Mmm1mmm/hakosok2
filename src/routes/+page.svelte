@@ -2,6 +2,7 @@
   import { onDestroy } from 'svelte';
   import { onMount } from 'svelte';
   import Chart from 'chart.js/auto';
+  import * as Avatar from "$lib/components/ui/avatar/index.js";
 
 
   // 先に関数を定義
@@ -68,6 +69,7 @@
 </script>
 
 
+
 <div class="container">
   <center>
   <h1>HAKOSOK
@@ -82,6 +84,7 @@
 
 
 <canvas bind:this={canvas} width="400" height="300" class="graph"></canvas>
+
 
 </div>
 
@@ -121,7 +124,7 @@
 
   .graph {
 	position: relative;
-	Top: 350px;
+	Top: 0px;
   }
 
 </style>
