@@ -83,8 +83,9 @@
   <center><h3 class="now">【{currentDateTime}】</h3></center>
 
 
+<center>
 <canvas bind:this={canvas} width="400" height="300" class="graph"></canvas>
-
+</center>
 
 </div>
 
