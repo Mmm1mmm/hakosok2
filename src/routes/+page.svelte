@@ -4,10 +4,16 @@
   import { onDestroy } from 'svelte';
   import { onMount } from 'svelte';
   import Chart from 'chart.js/auto';
+  import * as Alert from "$lib/components/ui/alert/index.js";
+  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Badge } from "$lib/components/ui/badge/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
   import * as Avatar from "$lib/components/ui/avatar/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
 
+  let weights =  [1, 2, 3, 4];
+  let chart: Chart;
+  let senser_kaisu = $state(0);
 
   // 先に関数を定義
   const formatDateTime = (): string => {
@@ -37,23 +43,19 @@
     clearInterval(interval);
   });
 
-  //ぼたんでばっぐ
-    const handleClick = () => {
-    alert("ボタンがクリックされました！");
-  };
   
   let canvas: HTMLCanvasElement;
 
   onMount(() => {
-    new Chart(canvas, {
+    chart = new Chart(canvas, {
       type: 'line',
       data: {
-        labels: ['14', '15', '16', '17', '18', '19'],
+        labels: ['1', '2', '3', '4'],
         datasets: [{
           label: '重量センサー',
-          data: [150, 120, 190, 300, 500, 550],
-          borderColor: 'rgba(75, 192, 192, 1)',
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          data: weights,
+          borderColor: 'rgba(255, 95, 207, 1)',
+          backgroundColor: 'rgba(184, 0, 129, 0.2)',
           fill: true,
           tension: 0.4
         }]
@@ -70,7 +72,40 @@
     });
   });
 
+  let switches = $state([false, false, false, false, false]);
+
+  $effect(() => {
+    console.log("スイッチ状態:", switches);
+  });
+
+  function addWeight() {
+    weights.push(Math.random() * 100);  
+    chart.data.labels?.push(weights.length.toString()); // ラベルも追加
+    chart.data.datasets[0].data = weights;              // データを更新
+    chart.update();                                     // グラフを再描画
+    console.log(weights)
+  }
+
+  function addNumber() {
+    senser_kaisu += 1;
+    console.log(senser_kaisu)
+  }
+
+    function handleClick() {
+    console.log("ボタンがクリックされました！");
+    // 他の処理もここに書ける
+  }
+
 </script>
+
+<button on:click={addWeight}>
+  DEBUG:重量追加
+</button>
+
+<button on:click={addNumber}>
+  DEBUG:人感センサー回数追加
+</button>
+
 
 <div class="container">
   <center>
@@ -100,7 +135,7 @@
     <li>人感センサー</li>
       <ul class="list-disc pl-5"><li>周囲に物体を検知</li></ul>
     <li>人感センサーの反応回数</li>
-      <ul class="list-disc pl-5"><li>334回</li></ul>
+      <ul class="list-disc pl-5"><li>{senser_kaisu}</li></ul>
     </ul>
   </Card.Content>
 </Card.Root>
@@ -111,6 +146,13 @@
 
 <div class="bg-red-500 text-white p-4 rounded-lg">
   ✅ Tailwind テスト
+
+<Alert.Root variant="destructive">
+  <Alert.Title>Heads up!</Alert.Title>
+  <Alert.Description>
+    You can add components to your app using the cli.
+  </Alert.Description>
+</Alert.Root>
 </div>
 
 </div>
