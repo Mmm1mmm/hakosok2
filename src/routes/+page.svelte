@@ -1,7 +1,12 @@
 <script lang="ts">
+  import '../app.css';
+
   import { onDestroy } from 'svelte';
   import { onMount } from 'svelte';
   import Chart from 'chart.js/auto';
+  import { Button } from "$lib/components/ui/button/index.js";
+  import * as Avatar from "$lib/components/ui/avatar/index.js";
+  import * as Card from "$lib/components/ui/card/index.js";
 
 
   // 先に関数を定義
@@ -67,8 +72,6 @@
 
 </script>
 
-
-
 <div class="container">
   <center>
   <h1>HAKOSOK
@@ -81,6 +84,26 @@
   </center>
   <center><h3 class="now">【{currentDateTime}】</h3></center>
 
+
+<Card.Root>
+  <Card.Header>
+    <Card.Title>センサー情報</Card.Title>
+  </Card.Header>
+  <Card.Content>  
+  <ul class="list-disc pl-5">
+    <li>重量変化</li>
+      <ul class="list-disc pl-5"><li>異常なし</li></ul>
+    <li>傾き</li>
+      <ul class="list-disc pl-5"><li>異常なし</li></ul>
+    <li>料金箱の動き</li>
+      <ul class="list-disc pl-5"><li>異常なし</li></ul>
+    <li>人感センサー</li>
+      <ul class="list-disc pl-5"><li>周囲に物体を検知</li></ul>
+    <li>人感センサーの反応回数</li>
+      <ul class="list-disc pl-5"><li>334回</li></ul>
+    </ul>
+  </Card.Content>
+</Card.Root>
 
 <center>
 <canvas bind:this={canvas} width="400" height="300" class="graph"></canvas>
@@ -125,5 +148,29 @@
 	position: relative;
 	Top: 0px;
   }
+
+    .avatar-wrapper {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .avatar-root {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .avatar-image,
+  .avatar-fallback {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 9999px !important;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background-color: #d1d5db; /* Tailwindの bg-gray-300 相当 */
+  }
+
 
 </style>
