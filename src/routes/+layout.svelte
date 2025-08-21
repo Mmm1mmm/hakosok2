@@ -1,12 +1,5 @@
-<script lang="ts">
-	let { children } = $props();
+<script>
+  let { children } = $props();
+  import "../app.css";
 </script>
-
-<div class="app">
-	<main>
-		{@render children()}
-	</main>
-</div>
-
-<style>
-</style>
+{@render children()}

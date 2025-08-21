@@ -1,8 +1,6 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { onMount } from 'svelte';
-  import Chart from 'chart.js/auto';
-  import * as Avatar from "$lib/components/ui/avatar/index.js";
 
 
   // 先に関数を定義
@@ -37,35 +35,6 @@
     const handleClick = () => {
     alert("ボタンがクリックされました！");
   };
-  
-  let canvas: HTMLCanvasElement;
-
-  onMount(() => {
-    new Chart(canvas, {
-      type: 'line',
-      data: {
-        labels: ['14', '15', '16', '17', '18', '19'],
-        datasets: [{
-          label: '重量センサー',
-          data: [150, 120, 190, 300, 500, 550],
-          borderColor: 'rgba(75, 192, 192, 1)',
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          fill: true,
-          tension: 0.4
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          title: {
-            display: true,
-            text: '重量[g](仮)'
-          }
-        }
-      }
-    });
-  });
-
 </script>
 
 
@@ -83,9 +52,9 @@
   <center><h3 class="now">【{currentDateTime}】</h3></center>
 
 
-<center>
-<canvas bind:this={canvas} width="400" height="300" class="graph"></canvas>
-</center>
+<div class="bg-red-500 text-white p-4 rounded-lg">
+  ✅ Tailwind テスト
+</div>
 
 </div>
 
@@ -93,11 +62,6 @@
   .container {
     position: relative;
     height: 500px;
-  }
-
-  .now {
-    position: relative;
-    top: -20px;
   }
 
   .image-button {
@@ -121,11 +85,6 @@
   .image-button img {
     width: 64px;
     height: 64px;
-  }
-
-  .graph {
-	position: relative;
-	Top: 0px;
   }
 
 </style>
