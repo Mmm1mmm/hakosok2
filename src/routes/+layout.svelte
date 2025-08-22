@@ -63,13 +63,31 @@
     <h1 class="text-lg font-semibold">{account_name} : {mail_adress}</h1>
   </div>
 
-  <h1 class="text-xl font-bold">HAKOSOK</h1>
+  <div class="title"><h1 class="font-bold">HAKOSOK</h1></div>
   <h3 class="now">【{currentDateTime}】</h3>
   <nav class="mt-2">
+  <div class="lerger_txt">
     <a href="/" class="mr-4 hover:underline">ホーム</a>
     <a href="/setting" class="hover:underline">設定</a>
+  </div>
   </nav>
 </header>
 
 
 <slot />
+
+<style>
+
+  .lerger_txt {
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .now{
+    font-size: 24px;
+  }
+
+</style>
