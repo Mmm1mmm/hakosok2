@@ -8,7 +8,7 @@
 
   const formatDateTime = (): string => {
     const now = new Date();
-    return now.toLocaleString('ja-JP', {
+    return now.toLocaleString('ja-JA', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
