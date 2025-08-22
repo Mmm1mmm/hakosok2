@@ -4,7 +4,7 @@ const pool = require('./database');
 const mysql = require('mysql2/promise');
 const app = express();
 const PORT = process.env.API_PORT || 300
-const pool = mysql.createPool({
+const sqlpool = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   database: process.env.DB_NAME,
@@ -162,3 +162,4 @@ app.post('/api/threshold', async (req, res) => {
     res.status(500).json({ success: false, error: error.message });
   }
 });
+
