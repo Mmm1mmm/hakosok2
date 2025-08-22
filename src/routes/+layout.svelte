@@ -31,6 +31,7 @@
   onDestroy(() => {
     clearInterval(interval);
   });
+  
 
   let account_name = "Guest"
   let mail_adress = "sample@sample.com"
