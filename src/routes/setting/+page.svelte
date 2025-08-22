@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 
 	const sensas = ['人感センサー', '加速度センサー', '重量センサー', 'スピーカー', '一定時間停止'];
 
@@ -38,7 +39,7 @@
 			</label>
 		{/each}
 	</h3>
-	<button class="sensa">&nbsp;&nbsp;&nbsp;通知の設定<span class="space">＞</span></button>
+	<button class="tuuti">&nbsp;&nbsp;&nbsp;通知の設定<span class="space">＞</span></button>
 	<h3 class="battery">
 		・バッテリー状態<br />
 		現在予備のバッテリーを使用中．<br />
@@ -64,6 +65,13 @@
 		font-size: 1.3em;
 		margin-bottom: 10px;
 	}
+	.tuuti {
+		position: relative;
+		background-color: #eeeeeeff;
+		line-height: 1.5;
+		font-size: 1.5em;
+		margin-bottom: 10px;
+	}
 
 	.onsei {
 		position: relative;
@@ -73,13 +81,13 @@
 		margin-bottom: 10px;
 	}
 	.space {
-		margin-left: 14.03em;
+		margin-left: 11.27em;
 	}
 	.battery {
-    color: red;
+		color: red;
 		position: relative;
 		background-color: #ffb7b7ff;
-    line-height: 1.5;
+		line-height: 1.5;
 		font-size: 1.3em;
 	}
 	.image-button {
