@@ -145,4 +145,5 @@
 	.toggleButton.is-on::after {
 		left: calc(100% - 26px);
 	}
+  
 </style>
