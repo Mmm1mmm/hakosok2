@@ -3,7 +3,10 @@
 
   import { onDestroy } from 'svelte';
   import { onMount } from 'svelte';
-  import Chart from 'chart.js/auto';
+  import Chart from 'chart.js/auto';  
+  import * as Dialog from "$lib/components/ui/dialog/index.js";
+  import { SvelteToast } from '@zerodevx/svelte-toast';  
+  import { toast } from '@zerodevx/svelte-toast';
   import * as Alert from "$lib/components/ui/alert/index.js";
   import { Switch } from "$lib/components/ui/switch/index.js";
   import { Badge } from "$lib/components/ui/badge/index.js";
@@ -14,34 +17,6 @@
   let weights =  [1, 2, 3, 4];
   let chart: Chart;
   let senser_kaisu = $state(0);
-
-  // 先に関数を定義
-  const formatDateTime = (): string => {
-    const now = new Date();
-    return now.toLocaleString('ja-JP', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    });
-  };
-
-  // その後に使う
-  let currentDateTime: string = formatDateTime();
-
-  const updateDateTime = (): void => {
-    currentDateTime = formatDateTime();
-  };
-
-  const interval: number = setInterval(updateDateTime, 1000);
-
-  onDestroy(() => {
-    clearInterval(interval);
-  });
 
   
   let canvas: HTMLCanvasElement;
@@ -96,6 +71,16 @@
     // 他の処理もここに書ける
   }
 
+  function popup(){
+    alert("Alert Debug")
+  }
+
+  
+  function showToast() {
+    toast.push('参加者は，誰一人来ませんでした');
+    console.log("toasted")
+  }
+
 </script>
 
 <button on:click={addWeight}>
@@ -106,18 +91,30 @@
   DEBUG:人感センサー回数追加
 </button>
 
+<button on:click={popup}>
+  DEBUG:アラート
+</button>
+
+<SvelteToast />
+
+<button on:click={showToast}>
+  DEBUG:トースト大爆発
+</button>
+
+<Dialog.Root>
+  <Dialog.Trigger>ダイアログ</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Header>
+      <Dialog.Title>まずいですよ？</Dialog.Title>
+      <Dialog.Description>
+        箱に不審な動きが見られました．
+      </Dialog.Description>
+    </Dialog.Header>
+  </Dialog.Content>
+</Dialog.Root>
 
 <div class="container">
-  <center>
-  <h1>HAKOSOK
-  <a href="/setting">
-  <button class="image-button" >
-  <img src="src/routes/images/setting.png" alt="アイコン"  style="width: 32px; height: 32px;"/>
-  </button>
-  </a>
-  </h1>
-  </center>
-  <center><h3 class="now">【{currentDateTime}】</h3></center>
+
 
 
 <Card.Root>
@@ -144,16 +141,7 @@
 <canvas bind:this={canvas} width="400" height="300" class="graph"></canvas>
 </center>
 
-<div class="bg-red-500 text-white p-4 rounded-lg">
-  ✅ Tailwind テスト
 
-<Alert.Root variant="destructive">
-  <Alert.Title>Heads up!</Alert.Title>
-  <Alert.Description>
-    You can add components to your app using the cli.
-  </Alert.Description>
-</Alert.Root>
-</div>
 
 </div>
 

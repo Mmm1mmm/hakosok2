@@ -55,10 +55,6 @@
     height: 500px;
   }
 
-  .now {
-    position: relative;
-    top: -20px;
-  }
 
   .image-button {
     display: flex;
