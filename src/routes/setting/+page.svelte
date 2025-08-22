@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
 
 	const sensas = ['人感センサー', '加速度センサー', '重量センサー', 'スピーカー', '一定時間停止'];
 
@@ -8,6 +7,8 @@
 	function toggle(index: number) {
 		isToggleOn[index] = !isToggleOn[index];
 	}
+	let onsei = null; // 選択された値が入る
+	const numbers = [1, 2, 3, 4];
 </script>
 
 <div class="container">
@@ -28,18 +29,21 @@
 			{/each}
 		</h3>
 	</center>
-  <br >
 	<h3 class="midasi">・音声の設定</h3>
-  <senter>
-  <h3 class="onsei">
-	{#each [1, 2, 3, 4] as number}
-		<label>
-			<input type="radio" name="onsei" value={number} />
-			Sound {number}<br>
-		</label>
-	{/each}
-  </h3>
-  </senter>
+	<h3 class="onsei">
+		{#each numbers as number}
+			<label>
+				<input type="radio" name="onsei" value={number} bind:group={onsei} />
+				Sound {number}<br />
+			</label>
+		{/each}
+	</h3>
+	<button class="sensa">&nbsp;&nbsp;&nbsp;通知の設定<span class="space">＞</span></button>
+	<h3 class="battery">
+		・バッテリー状態<br />
+		現在予備のバッテリーを使用中．<br />
+		本体のバッテリーを交換してください．
+	</h3>
 </div>
 
 <style>
@@ -57,15 +61,26 @@
 		position: relative;
 		background-color: #eeeeeeff;
 		line-height: 1.5;
-    font-size:1.3em;
-    height: 310px;
+		font-size: 1.3em;
+		margin-bottom: 10px;
 	}
 
 	.onsei {
 		position: relative;
 		background-color: #eeeeeeff;
 		line-height: 1.5;
-    font-size: 1.5em;
+		font-size: 1.5em;
+		margin-bottom: 10px;
+	}
+	.space {
+		margin-left: 14.03em;
+	}
+	.battery {
+    color: red;
+		position: relative;
+		background-color: #ffb7b7ff;
+    line-height: 1.5;
+		font-size: 1.3em;
 	}
 	.image-button {
 		display: flex;
