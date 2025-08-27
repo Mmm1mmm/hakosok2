@@ -30,6 +30,7 @@
 			{/each}
 		</h3>
 	</center>
+	<!--
 	<h3 class="midasi">・音声の設定</h3>
 	<h3 class="onsei">
 		{#each numbers as number}
@@ -45,6 +46,7 @@
 		現在予備のバッテリーを使用中．<br />
 		本体のバッテリーを交換してください．
 	</h3>
+	-->
 </div>
 
 <style>

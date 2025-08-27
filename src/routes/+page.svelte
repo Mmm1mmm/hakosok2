@@ -83,6 +83,7 @@
 
 </script>
 
+<!--
 <button on:click={addWeight}>
   DEBUG:重量追加
 </button>
@@ -112,6 +113,7 @@
     </Dialog.Header>
   </Dialog.Content>
 </Dialog.Root>
+-->
 
 <div class="container">
 
